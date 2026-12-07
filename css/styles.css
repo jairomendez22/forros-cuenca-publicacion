@@ -837,8 +837,22 @@ body{overflow-x:clip;overflow-y:visible}
 .elige-diseno strong{font-size:15px}
 .elige-diseno small{font-size:11px;line-height:1.3}
 .elige-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
-.elige-cotizar{min-height:52px;padding:12px 24px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer;font:700 14px/1 "Poppins",sans-serif;transition:background-color .18s}
-.elige-cotizar:hover{background:#ff1f2c}
+/* Botón «Cotizar para mi …»: mismo estilo que COTIZAR del menú, con vibración y destellos (7-dic) */
+.elige-cotizar{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid var(--red);border-radius:7px;background:var(--red);color:#fff;cursor:pointer;font:400 13px/1 "ThreeUI Fragment Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;isolation:isolate;transition:background-color .18s,border-color .18s,box-shadow .18s;animation:elige-vibrar 3.6s ease-in-out 1.2s infinite}
+.elige-cotizar:is(:hover,:focus-visible){border-color:#ff1f2c;background:#ff1f2c;box-shadow:0 7px 18px rgba(229,9,20,.35);animation-play-state:paused}
+.elige-cotizar__icono{display:inline-flex;width:16px;height:16px;flex:none}
+.elige-cotizar__icono svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.elige-cotizar__texto{position:relative;z-index:1}
+.elige-cotizar__brillo{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.elige-cotizar__brillo::before{position:absolute;top:-20%;bottom:-20%;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg) translateX(-120%);animation:elige-destello 3.6s ease-in-out 1.2s infinite;content:""}
+.elige-chispa{position:absolute;z-index:2;width:15px;height:15px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;pointer-events:none;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #ff4b55);animation:elige-chispa 3.6s ease-out infinite}
+.elige-chispa:nth-of-type(1){top:-9px;left:12%;animation-delay:1.6s}
+.elige-chispa:nth-of-type(2){top:-10px;right:8%;width:12px;height:12px;animation-delay:2s}
+.elige-chispa:nth-of-type(3){right:30%;bottom:-10px;width:18px;height:18px;animation-delay:2.3s}
+@keyframes elige-vibrar{0%,14%,100%{transform:translate(0) rotate(0)}2%{transform:translateX(-2px) rotate(-1.2deg)}4%{transform:translateX(2px) rotate(1.2deg)}6%{transform:translateX(-2px) rotate(-.8deg)}8%{transform:translateX(2px) rotate(.8deg)}10%{transform:translateX(-1px) rotate(-.4deg)}12%{transform:translateX(1px) rotate(.2deg)}}
+@keyframes elige-destello{0%,16%{transform:skewX(-18deg) translateX(-120%)}36%,100%{transform:skewX(-18deg) translateX(560%)}}
+@keyframes elige-chispa{0%,100%{opacity:0;transform:scale(.2) rotate(0)}8%{opacity:1;transform:scale(1.15) rotate(45deg)}18%{opacity:0;transform:scale(.3) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.elige-cotizar,.elige-cotizar__brillo::before,.elige-chispa{animation:none}}
 .elige-personalizar{display:inline-flex;min-height:48px;align-items:center;color:#fff;font-size:13px;font-weight:700;text-decoration:none}
 .elige-personalizar:hover{color:#ff1f2c}
 .elige-nota{margin:16px 0 0;color:#c9cbd1;font-size:13px;line-height:1.5}

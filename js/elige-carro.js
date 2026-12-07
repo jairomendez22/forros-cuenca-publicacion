@@ -107,7 +107,7 @@ if (raiz) {
     if (img.complete && img.naturalWidth) fundir();
     else img.addEventListener("load", fundir, { once: true });
     rotulo.textContent = `${nombreCarro(carro)} ${carro.anio} · ${diseno.nombre}`;
-    cotizar.textContent = `Cotizar para mi ${carro.modelo}`;
+    (cotizar.querySelector(".elige-cotizar__texto") || cotizar).textContent = `Cotizar para mi ${carro.modelo}`;
     document.dispatchEvent(new CustomEvent("elige:cambio"));
     listaDisenos.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === diseno.id)));
     // las otras fotos de este carro se piden de antemano para que el cambio de diseño sea inmediato

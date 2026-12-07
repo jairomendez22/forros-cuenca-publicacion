@@ -20,6 +20,7 @@ function fotoPara(marca, modelo, anio) {
   return { foto: MUESTRA, nota: `Pronto tendremos la foto del interior de tu ${marca} ${modelo}. Mientras, mira el diseño en asientos de muestra: tu forro se hace a la medida de tus asientos.` };
 }
 // Los 6 diseños del catálogo de Forros Cuenca (investigacion-asientos/elige-carros/_catalogo/), sin logo bordado.
+// El círculo de cada botón es un recorte real de su costura (assets/elige/costuras/, hecho con _flow/scripts-claude/costuras.py); los colores quedan de respaldo.
 const DISENOS = [
   { id: "fc-16", nombre: "FC-16", detalle: "Centro en V con vivo blanco", colores: ["#151518", "#ececec"] },
   { id: "fc-18", nombre: "FC-18", detalle: "Paneles en relieve, todo negro", colores: ["#151518", "#3a3b41"] },
@@ -120,7 +121,7 @@ if (raiz) {
     b.dataset.id = d.id;
     b.style.setProperty("--c1", d.colores[0]);
     b.style.setProperty("--c2", d.colores[1]);
-    b.innerHTML = `<span class="elige-muestra" aria-hidden="true"></span><span><strong>${d.nombre}</strong><small>${d.detalle}</small></span>`;
+    b.innerHTML = `<span class="elige-muestra" aria-hidden="true"><img src="assets/elige/costuras/${d.id}.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span><strong>${d.nombre}</strong><small>${d.detalle}</small></span>`;
     b.addEventListener("click", () => { diseno = d; mostrar(); });
     listaDisenos.append(b);
   });

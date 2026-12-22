@@ -3,8 +3,8 @@
 // (las 6 fotos de cada carro tienen el mismo encuadre). Fotos hechas con IA a partir de la investigación de cada
 // generación: investigacion-asientos/elige-carros → herramientas/fotos-elige.mjs → assets/elige/<id>/ y elige-datos.js.
 import { WHATSAPP_NUMBER } from "./data.js?v=9";
-import { VEHICLE_BRANDS, findBrand, modelYears } from "./vehicles.js";
-import { FOTOS } from "./elige-datos.js?v=319";
+import { VEHICLE_BRANDS, findBrand, modelYears } from "./vehicles.js?v=2";
+import { FOTOS } from "./elige-datos.js?v=320";
 
 // Asientos de muestra sin carro ni marca (assets/elige/muestra/): nunca se muestra el interior de otra marca.
 const MUESTRA = { id: "muestra", marca: "", modelo: "asientos de muestra" };
@@ -20,14 +20,13 @@ function fotoPara(marca, modelo, anio) {
   return { foto: MUESTRA, nota: `Pronto tendremos la foto del interior de tu ${marca} ${modelo}. Mientras, mira el diseño en asientos de muestra: tu forro se hace a la medida de tus asientos.` };
 }
 // Los 6 diseños del catálogo de Forros Cuenca (investigacion-asientos/elige-carros/_catalogo/), sin logo bordado.
-// El círculo de cada botón es un recorte real de su costura (assets/elige/costuras/, hecho con _flow/scripts-claude/costuras.py); los colores quedan de respaldo.
 const DISENOS = [
-  { id: "fc-16", nombre: "FC-16", detalle: "Centro en V con vivo blanco", colores: ["#151518", "#ececec"] },
-  { id: "fc-18", nombre: "FC-18", detalle: "Paneles en relieve, todo negro", colores: ["#151518", "#3a3b41"] },
-  { id: "fc-01", nombre: "FC-01", detalle: "Centro en V con vivo rojo", colores: ["#151518", "#d0151d"] },
-  { id: "fc-49", nombre: "FC-49", detalle: "Gris topo con vivo blanco", colores: ["#8b7b6e", "#ececec"] },
-  { id: "fc-21", nombre: "FC-21", detalle: "Franja central perforada en V", colores: ["#151518", "#55575e"] },
-  { id: "fc-02", nombre: "FC-02", detalle: "Camel con centro en rombos negro", colores: ["#c07a38", "#151518"] },
+  { id: "fc-16", nombre: "FC-16", corto: "Vivo blanco", detalle: "Centro en V con vivo blanco", colores: ["#151518", "#ececec"] },
+  { id: "fc-18", nombre: "FC-18", corto: "Relieve negro", detalle: "Paneles en relieve, todo negro", colores: ["#151518", "#3a3b41"] },
+  { id: "fc-01", nombre: "FC-01", corto: "Vivo rojo", detalle: "Centro en V con vivo rojo", colores: ["#151518", "#d0151d"] },
+  { id: "fc-49", nombre: "FC-49", corto: "Gris topo", detalle: "Gris topo con vivo blanco", colores: ["#8b7b6e", "#ececec"] },
+  { id: "fc-21", nombre: "FC-21", corto: "Perforado en V", detalle: "Franja central perforada en V", colores: ["#151518", "#55575e"] },
+  { id: "fc-02", nombre: "FC-02", corto: "Camel y rombos", detalle: "Camel con centro en rombos negro", colores: ["#c07a38", "#151518"] },
 ];
 
 const raiz = document.querySelector("[data-elige]");
@@ -88,6 +87,25 @@ if (raiz) {
   // `turno` evita que una foto pedida antes (y que llega tarde) cambie de capa otra vez: con conexión lenta y
   // clics seguidos, dos fundidos para la misma capa desordenaban `visible` y la foto siguiente caía en la capa visible.
   let turno = 0;
+  // Precarga con un <picture> igual al que muestra la foto (mismos `sizes` y `srcset`): el navegador elige el mismo
+  // archivo (AVIF o WebP, 768 o 1440) y cada foto se descarga una sola vez. 12-dic: antes se adelantaba en WebP y,
+  // como la página muestra AVIF, al tocar el diseño se volvía a bajar (unos 240 KB por carro en celular).
+  const tamanos = capas[0].querySelector("source").sizes;
+  const precargar = (c, d) => {
+    const f = fuentes(c, d);
+    const pic = document.createElement("picture");
+    for (const [type, srcset] of [["image/avif", f.avif], ["image/webp", f.webp]]) {
+      const s = document.createElement("source");
+      s.type = type;
+      s.sizes = tamanos;
+      s.srcset = srcset;
+      pic.append(s);
+    }
+    const img = document.createElement("img");
+    img.decoding = "async";
+    pic.append(img);
+    img.src = f.src;
+  };
   const mostrar = () => {
     const mio = ++turno;
     const f = fuentes(foto, diseno);
@@ -111,7 +129,7 @@ if (raiz) {
     document.dispatchEvent(new CustomEvent("elige:cambio"));
     listaDisenos.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === diseno.id)));
     // las otras fotos de este carro se piden de antemano para que el cambio de diseño sea inmediato
-    DISENOS.forEach((d) => { if (d !== diseno) new Image().src = `${ruta(foto, d, window.innerWidth > 900 ? 1440 : 768)}.webp`; });
+    DISENOS.forEach((d) => { if (d !== diseno) precargar(foto, d); });
   };
   llenar();
   DISENOS.forEach((d) => {
@@ -121,14 +139,18 @@ if (raiz) {
     b.dataset.id = d.id;
     b.style.setProperty("--c1", d.colores[0]);
     b.style.setProperty("--c2", d.colores[1]);
-    b.innerHTML = `<span class="elige-muestra" aria-hidden="true"><img src="assets/elige/costuras/${d.id}.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span><strong>${d.nombre}</strong><small>${d.detalle}</small></span>`;
+    b.setAttribute("aria-label", `${d.nombre}, ${d.corto}. ${d.detalle}`);
+    b.innerHTML = `<picture class="elige-muestra" aria-hidden="true">
+      <source type="image/avif" srcset="assets/elige/muestras/${d.id}.avif">
+      <img src="assets/elige/muestras/${d.id}.webp" alt="" width="216" height="216" loading="lazy" decoding="async">
+    </picture><span><strong>${d.nombre}</strong><small>${d.corto}</small></span>`;
     b.addEventListener("click", () => { diseno = d; mostrar(); });
     listaDisenos.append(b);
   });
 
   const whatsapp = (texto) => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
   cotizar.addEventListener("click", () => whatsapp(`Hola, Forros Cuenca. Quiero cotizar forros para mi ${nombreCarro(carro)} ${carro.anio} con el diseño ${diseno.nombre} (${diseno.detalle.toLowerCase()}). ¿Me pasan el precio?`));
-  raiz.querySelector(".elige-otro").addEventListener("click", () => whatsapp("Hola, Forros Cuenca. No encontré mi carro en la web. ¿Me ayudan a cotizar forros? Mi carro es: "));
+  raiz.querySelector(".elige-otro")?.addEventListener("click", () => whatsapp("Hola, Forros Cuenca. No encontré mi carro en la web. ¿Me ayudan a cotizar forros? Mi carro es: "));
 
   capas[0].classList.add("is-visible");
   // la primera foto se pide recién cuando la sección se acerca a la pantalla

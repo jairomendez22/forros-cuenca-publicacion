@@ -5,7 +5,7 @@ import {
 import { cleanFreeText, getShareUrl, loadConfig, persistConfig } from "./state.js?v=2";
 import {
   announce, bindView, exportDesignPng, render, showToast,
-} from "./view.js?v=10";
+} from "./view.js?v=20261222";
 
 // El configurador puede estar oculto (atributo «hidden» en #configurador, pedido del dueño del 11-nov-2026).
 // Oculto: no se avisa de diseños recuperados, no se toca la URL y WhatsApp manda un mensaje simple.

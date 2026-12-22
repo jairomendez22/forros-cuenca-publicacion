@@ -10,7 +10,7 @@ import {
   TABS,
   findById,
 } from "./data.js?v=9";
-import { VEHICLE_BRANDS, findBrand, modelYears } from "./vehicles.js";
+import { VEHICLE_BRANDS, findBrand, modelYears } from "./vehicles.js?v=2";
 
 const elements = {
   panel: document.querySelector("#config-panel"),

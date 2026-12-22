@@ -394,13 +394,37 @@ function iniciarMuro(raiz) {
       }
     }
   }).observe(raiz);
-  // Las fotos chicas, y la grande de la primera foto, se piden un poco antes de que llegue la sección.
+  // Las fotos chicas, y la grande de la primera foto, se piden un poco antes de que llegue la sección,
+  // pero recién cuando la página terminó de cargar. 12-dic: la galería queda a menos de 900 px del borde al abrir,
+  // y sus ~59 fotos (1,2 MB) se bajaban junto con la portada y la retrasaban en celulares con internet lento.
+  // Si el cliente llega a la galería antes, el observador de `visible` (arriba) las pide de inmediato.
+  let cercaDeVerse = false;
+  let paginaCargada = document.readyState === "complete";
+  const pedirAdelantado = () => {
+    if (!cercaDeVerse || !paginaCargada) return;
+    pedirChicas();
+    const h = centroDe(heroe.r, heroe.i);
+    if (h.t.h * cerca(h.t) * dpr > 600) cargar(HEROE, "grande");
+  };
+  if (!paginaCargada) {
+    window.addEventListener(
+      "load",
+      () => {
+        const listo = () => {
+          paginaCargada = true;
+          pedirAdelantado();
+        };
+        if (window.requestIdleCallback) requestIdleCallback(listo, { timeout: 1500 });
+        else setTimeout(listo, 300);
+      },
+      { once: true },
+    );
+  }
   new IntersectionObserver(
     (en) => {
       if (!en.some((x) => x.isIntersecting)) return;
-      pedirChicas();
-      const h = centroDe(heroe.r, heroe.i);
-      if (h.t.h * cerca(h.t) * dpr > 600) cargar(HEROE, "grande");
+      cercaDeVerse = true;
+      pedirAdelantado();
     },
     { rootMargin: "900px 0px" },
   ).observe(raiz);

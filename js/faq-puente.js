@@ -1,0 +1,1 @@
+const{gsap,ScrollTrigger}=window;gsap&&ScrollTrigger&&(gsap.registerPlugin(ScrollTrigger),window.__lenis&&window.__lenis.on("scroll",ScrollTrigger.update),window.addEventListener("load",()=>ScrollTrigger.refresh()));

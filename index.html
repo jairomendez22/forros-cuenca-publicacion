@@ -36,9 +36,9 @@
   <link rel="stylesheet" href="./css/fonts.css?v=3">
   <link rel="stylesheet" href="./css/styles.css?v=80">
   <link rel="stylesheet" href="./css/testimonios.css?v=1">
-  <link rel="stylesheet" href="./css/intro.css?v=6">
+  <link rel="stylesheet" href="./css/intro.css?v=8">
   <link rel="stylesheet" href="./css/galeria-muro.css?v=2">
-  <link rel="stylesheet" href="./css/cambios-gemini.css?v=529bb326">
+  <link rel="stylesheet" href="./css/cambios-gemini.css?v=745e7646">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -108,10 +108,11 @@
   <script type="module" src="./js/muestrario-v4.js?v=40594385"></script>
   <link rel="stylesheet" href="./css/letras-1216.css?v=1f421f35">
   <link rel="stylesheet" href="./css/letras-dmserif.css?v=25fcc58b">
-  <link rel="stylesheet" href="./pasarela/pasarela.css?v=6b2ce3d1">
-  <link rel="preload" as="image" href="./pasarela/modelo/respaldo.webp?v=6b2ce3d1" fetchpriority="high">
-  <link rel="modulepreload" href="./pasarela/pasarela.js?v=6b2ce3d1">
-  <link rel="modulepreload" href="./pasarela/asiento-foto.js?v=6b2ce3d1">
+  <link rel="stylesheet" href="./pasarela/pasarela.css?v=e7b7bdfc">
+  <link rel="stylesheet" href="./css/ajustes-1222.css?v=20d3edcb">
+  <link rel="preload" as="image" href="./pasarela/modelo/respaldo.webp?v=e7b7bdfc" fetchpriority="high">
+  <link rel="modulepreload" href="./pasarela/pasarela.js?v=e7b7bdfc">
+  <link rel="modulepreload" href="./pasarela/asiento-foto.js?v=e7b7bdfc">
   <link rel="modulepreload" href="./js/vendor/three-0.186.1-extra.min.js">
 </head>
 <body>
@@ -119,22 +120,12 @@
   <template id="intro-tpl">
     <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Presentación de Forros Cuenca" tabindex="-1">
       <p class="sr-only">Forros Cuenca: tapicería automotriz a medida en Machala desde 2002.</p>
-      <div class="intro-grain" aria-hidden="true"></div>
-      <i class="i-flare" aria-hidden="true"></i><i class="i-ring" aria-hidden="true"></i><i class="i-spark" aria-hidden="true"></i>
-      <p class="i-lines" aria-hidden="true"><span data-split="TU AUTO."></span><span data-split="TU ESTILO."></span></p>
-      <div class="i-brand" aria-hidden="true">
-        <i class="i-glow"></i>
-        <div class="i-logo">
-          <img src="./assets/intro/logo-forros-cuenca-360.webp" srcset="./assets/intro/logo-forros-cuenca-360.webp 360w, ./assets/intro/logo-forros-cuenca-720.webp 720w" sizes="(min-aspect-ratio: 1/1) min(40vw, 52vh, 440px), min(72vw, 46vh, 420px)" width="360" height="377" alt="" decoding="async">
-          <span class="i-shine"><i></i></span>
-          <span class="i-pix"></span>
-        </div>
-        <p class="i-est">Tapicería a medida · Machala,&nbsp;EC</p>
-      </div>
-      <div class="intro-flash" aria-hidden="true"></div>
-      <i class="intro-corner tl" aria-hidden="true"></i><i class="intro-corner tr" aria-hidden="true"></i><i class="intro-corner bl" aria-hidden="true"></i><i class="intro-corner br" aria-hidden="true"></i>
-      <p class="intro-hud" aria-hidden="true"><b>FORROS CUENCA</b> / EST. 2002</p>
-      <div class="intro-vignette" aria-hidden="true"></div>
+      <div class="i-piel arriba" aria-hidden="true"></div><div class="i-piel abajo" aria-hidden="true"></div>
+      <div class="i-union" aria-hidden="true"><i></i><b></b></div>
+      <p class="i-lines" aria-hidden="true"><span><b>Tu auto.</b></span> <span><em>Tu estilo.</em></span></p>
+      <div class="i-brand" aria-hidden="true"><img class="i-logo" src="./assets/intro/logo-forros-cuenca-720.webp" width="720" height="754" alt="" decoding="async"></div>
+      <p class="i-est" aria-hidden="true">Tapicería a medida · Machala</p>
+      <button class="i-sonido" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="no" d="m16 9.5 5 5m0-5-5 5"/><path class="si" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Activar sonido</span></button>
     </div>
   </template>
 
@@ -155,10 +146,11 @@
   <main id="contenido">
     <section class="ps" id="inicio" aria-labelledby="ps-titulo" data-pasarela>
   <div class="ps-fijo">
-    <img class="ps-respaldo" src="./pasarela/modelo/respaldo.webp?v=6b2ce3d1" alt="" width="1600" height="900">
+    <img class="ps-respaldo" src="./pasarela/modelo/respaldo.webp?v=e7b7bdfc" alt="" width="1600" height="900">
     <canvas class="ps-lienzo" tabindex="0" role="group" aria-label="Asientos en 3D con forro a medida. Desliza hacia los lados o usa las flechas del teclado para cambiar de asiento; arrastra para girarlo."></canvas>
-    <div class="ps-titular"><h1 id="ps-titulo"><span class="ps-linea"><span>Tu forro.</span></span> <em class="ps-linea"><span>A tu medida.</span></em></h1></div>
+    <div class="ps-titular"><h1 id="ps-titulo"><span class="ps-linea"><span>Estrena tu carro</span></span> <em class="ps-linea"><span>otra vez.</span></em></h1></div>
     <p class="ps-cerca" aria-hidden="true"><span class="ps-linea"><span>Costura</span></span><em class="ps-linea"><span>por costura.</span></em></p>
+    <div class="ps-flechas"><button class="ps-flecha ps-flecha-izq" type="button" aria-label="Asiento anterior"><svg viewBox="0 0 24 48" aria-hidden="true"><path d="M17 8 7 24l10 16"/></svg></button><button class="ps-flecha ps-flecha-der" type="button" aria-label="Asiento siguiente"><svg viewBox="0 0 24 48" aria-hidden="true"><path d="M7 8l10 16L7 40"/></svg></button></div>
     <div class="ps-pie"><p class="ps-nombre micro" aria-live="polite">Diseño FC-22</p>
       <div class="acciones"><a class="rojo" href="#elige"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 11.6V8.9l1.5-3.6a1.3 1.3 0 0 1 1.2-.8h6.2a1.3 1.3 0 0 1 1.2.8l1.5 3.6v2.7zM2.4 8.8h11.2M4 11.6v1.5M12 11.6v1.5"/></svg>Elige tu forro</a><a class="enlace" href="#trabajos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.4h4.4a1.6 1.6 0 0 1 1.6 1.6v5H5.6A1.6 1.6 0 0 1 4 7.4V3.6a1.2 1.2 0 0 1 1.2-1.2z"/><path d="M3.6 9h9l-.9 2.6H4.6zM6 11.6v2M10.8 11.6v2"/></svg>Ver trabajos</a></div></div>
   </div>
@@ -203,7 +195,6 @@
         <h2 class="tm-titulo" id="testimonios-titulo"><span>Lo que dicen</span> <em>nuestros clientes</em></h2>
         <div class="tm-caja">
           <div class="tm-nota">
-            <p class="tm-numero tm-aparece" aria-hidden="true">4,7</p>
             <div class="tm-grupo">
               <div class="tm-estrellas" role="img" aria-label="4,7 de 5 estrellas">
                 <svg class="tm-aparece" style="--d:.1s" viewBox="0 0 16 15.257" fill="#e50914"><use href="#tm-estrella"/></svg>
@@ -212,7 +203,7 @@
                 <svg class="tm-aparece" style="--d:.4s" viewBox="0 0 16 15.257" fill="#e50914"><use href="#tm-estrella"/></svg>
                 <svg class="tm-aparece" style="--d:.5s" viewBox="0 0 16 15.257" fill="url(#tm-estrella-parcial)"><use href="#tm-estrella"/></svg>
               </div>
-              <a class="tm-fuente tm-aparece" style="--d:.5s" href="https://maps.google.com/?cid=7286328883233782573" target="_blank" rel="noopener">en Google Maps</a>
+              <a class="tm-fuente tm-aparece" style="--d:.5s" href="https://maps.google.com/?cid=7286328883233782573" target="_blank" rel="noopener"><b>4,7</b> en Google Maps</a>
             </div>
           </div>
           <div class="tm-pista" tabindex="0" role="region" aria-roledescription="carrusel" aria-labelledby="testimonios-titulo">
@@ -431,15 +422,17 @@
       <div class="map-frame reveal"><iframe title="Mapa de Google con la ubicación de Forros Cuenca en Machala" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2500!2d-79.9546453!3d-3.2639707!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x90330f5c38bad303%3A0x651e3d83c1d17b2d!2sFORROS%20CUENCA!5e0!3m2!1ses!2sec!4v1759200000000!5m2!1ses!2sec"></iframe></div>
     </section>
 
-    <section class="closing-band reveal" aria-labelledby="closing-title"><h2 id="closing-title"><span class="line">HAGAMOS ALGO</span> <span class="line">QUE SE SIENTA TUYO.</span></h2><button class="closing-button" data-action="whatsapp" type="button">Hablar por WhatsApp</button></section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-brand"><img src="./assets/logo-forros-cuenca.png" width="290" height="195" alt=""><div><strong>FORROS CUENCA</strong><p>Tapizado automotriz personalizado en Machala, El Oro, Ecuador. Desde 2002.</p></div></div>
-    <div class="footer-column"><strong>Explora</strong><a href="#trabajos">Trabajos</a><a href="#nosotros">Nosotros</a><a href="#ubicacion">Ubicación</a></div>
-    <div class="footer-column"><strong>Contacto</strong><a href="https://wa.me/593984353695" target="_blank" rel="noopener noreferrer">WhatsApp · 098 435 3695</a><a href="https://www.instagram.com/FORROSCUENCA/" target="_blank" rel="noopener noreferrer">Instagram · @FORROSCUENCA</a><a href="https://www.facebook.com/FORROSCUENCA" target="_blank" rel="noopener noreferrer">Facebook · Forros Cuenca</a><a href="https://www.tiktok.com/@FORROSCUENCA" target="_blank" rel="noopener noreferrer">TikTok · @FORROSCUENCA</a></div>
-    <p class="footer-bottom">© 2026 Forros Cuenca. Todos los derechos reservados.</p>
-    <p class="footer-credits">Logos de marcas: Simple Icons y Wikimedia Commons; Shineray (SEE SEE motorcycles) y Changan (292Jacob) bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Las marcas pertenecen a sus dueños.</p>
+  <footer class="site-footer pie">
+    <div class="pie-columnas">
+      <div class="pie-marca"><strong class="pie-nombre">Forros Cuenca</strong><p>Tapizado automotriz personalizado en Machala, El Oro, Ecuador. Desde 2002.</p></div>
+      <nav class="pie-col pie-secciones" aria-labelledby="pie-t1"><p class="pie-titulo" id="pie-t1">Secciones</p><a href="#trabajos">Trabajos</a><a href="#materiales">Materiales</a><a href="#nosotros">Nosotros</a><a href="#elige">Elige tu carro</a><a href="#ubicacion">Ubicación</a></nav>
+      <div class="pie-col pie-contacto"><p class="pie-titulo">Contacto</p><a href="https://wa.me/593984353695" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>098 435 3695</a><a href="https://maps.google.com/?cid=7286328883233782573" target="_blank" rel="noopener noreferrer"><svg class="linea" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Machala, El Oro</a><p><svg class="linea" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg><span>Lun. a vie. 8:00 a 18:30<br>Sáb. 8:00 a 17:00</span></p></div>
+      <div class="pie-col pie-siguenos"><p class="pie-titulo">Síguenos</p><div class="pie-redes"><a class="pie-red" href="https://wa.me/593984353695" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Forros Cuenca" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="pie-red" href="https://www.instagram.com/FORROSCUENCA/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Forros Cuenca" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="pie-red" href="https://www.facebook.com/FORROSCUENCA" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Forros Cuenca" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a class="pie-red" href="https://www.tiktok.com/@FORROSCUENCA" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Forros Cuenca" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div></div>
+    </div>
+    <div class="neon-pie" role="img" aria-label="Forros Cuenca"><span class="neon-palabra"><span class="neon-letra" data-l="F">F</span><span class="neon-letra" data-l="O">O</span><span class="neon-letra" data-l="R">R</span><span class="neon-letra" data-l="R">R</span><span class="neon-letra" data-l="O">O</span><span class="neon-letra" data-l="S">S</span></span><span class="neon-palabra"><span class="neon-letra" data-l="C">C</span><span class="neon-letra" data-l="U">U</span><span class="neon-letra" data-l="E">E</span><span class="neon-letra" data-l="N">N</span><span class="neon-letra" data-l="C">C</span><span class="neon-letra" data-l="A">A</span></span></div>
+    <div class="pie-final"><p>© 2026 Forros Cuenca. Todos los derechos reservados.</p><p class="pie-creditos">Logos de marcas: Simple Icons y Wikimedia Commons; Shineray (SEE SEE motorcycles) y Changan (292Jacob) bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Las marcas pertenecen a sus dueños.</p></div>
   </footer>
 
   <div class="mobile-bar"><button class="button button-primary" id="mobile-quote-button" data-action="whatsapp" type="button">Cotizar en WhatsApp</button></div>
@@ -447,7 +440,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <script type="module" src="./js/app.js?v=33"></script>
-  <script type="module" src="./js/intro.js?v=6"></script>
+  <script type="module" src="./js/intro.js?v=8"></script>
   <script type="module" src="./js/secciones.js?v=19"></script>
   <script type="module" src="./js/testimonios.js?v=1"></script>
   <script type="module" src="./js/galeria-muro.js?v=3"></script>
@@ -456,6 +449,7 @@
   <script defer src="./js/vendor/gsap-3.15.1.min.js"></script>
   <script defer src="./js/vendor/ScrollTrigger-3.15.1.min.js"></script>
   <script type="module" src="./js/faq-puente.js?v=aac7497d"></script>
-  <script type="module" src="./pasarela/pasarela.js?v=6b2ce3d1"></script>
+  <script type="module" src="./pasarela/pasarela.js?v=e7b7bdfc"></script>
+  <script type="module" src="./js/neon-pie.js?v=c7ffc3a2"></script>
 </body>
 </html>
